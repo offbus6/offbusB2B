@@ -65,6 +65,28 @@ function extractCities(xmlResponse: string, elementName: string): Array<{ id: st
   return ids.map((id, index) => ({ id, name: names[index] }));
 }
 
+// Parse RouteAmenities from pipe-delimited format to JSON array
+function parseRouteAmenities(amenitiesStr: string | null): Array<any> {
+  if (!amenitiesStr || amenitiesStr.trim() === '') {
+    return [];
+  }
+  
+  // Format: id|name|description#id|name|description#...
+  const amenities = amenitiesStr.split('#').map(amenity => {
+    const parts = amenity.split('|');
+    if (parts.length >= 2) {
+      return {
+        id: parts[0]?.trim() || '',
+        name: parts[1]?.trim() || '',
+        description: parts[2]?.trim() || ''
+      };
+    }
+    return null;
+  }).filter(a => a !== null);
+  
+  return amenities;
+}
+
 // Extract routes from XML
 function extractRoutes(xmlResponse: string): Array<any> {
   const routePattern = /<AllRouteBusLists[^>]*>([\s\S]*?)<\/AllRouteBusLists>/g;
@@ -132,6 +154,7 @@ function extractRoutes(xmlResponse: string): Array<any> {
       stopReScheduleMinutes: extractField('StopReScheduleMinutes'),
       reScheduleChargeType: extractField('ReScheduleChargeType'),
       isSocialDistanceMaintain: extractField('IsSocialDistanceMaintain'),
+      routeAmenities: parseRouteAmenities(extractField('RouteAmenities')),
     });
   }
   
