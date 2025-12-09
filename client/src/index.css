@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=CRUSHED&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=CRUSHED&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -25,10 +25,10 @@
   --destructive-foreground: hsl(60, 9.1%, 97.8%);
   --ring: hsl(332, 67%, 29%);
   --radius: 0.5rem;
-  
+
   /* OffBus Brand Colors */
-  --airbnb-primary: hsl(332, 67%, 29%);  /* #7a1940 */
-  --airbnb-secondary: hsl(332, 48%, 46%);  /* #ac3c69 */
+  --airbnb-primary: hsl(332, 67%, 29%); /* #7a1940 */
+  --airbnb-secondary: hsl(332, 48%, 46%); /* #ac3c69 */
   --airbnb-dark: hsl(0, 0%, 28%);
   --airbnb-teal: hsl(180, 100%, 33%);
   --airbnb-orange: hsl(18, 95%, 58%);
@@ -62,11 +62,15 @@
 
 @layer base {
   * {
-    @apply border-border;
+    border-color: hsl(var(--border));
   }
 
   body {
-    @apply font-sans antialiased bg-background text-foreground;
+    font-family: theme("fontFamily.sans");
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
   }
 }
 
@@ -74,7 +78,7 @@
   .airbnb-shadow {
     box-shadow: 0 2px 16px rgba(0, 0, 0, 0.12);
   }
-  
+
   .hover-lift:hover {
     transform: translateY(-2px);
     transition: transform 0.2s ease;

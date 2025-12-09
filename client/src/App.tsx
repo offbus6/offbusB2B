@@ -1,4 +1,4 @@
-import { Switch, Route } from "wouter";
+import { Switch, Route, Router } from "wouter";
 import React, { lazy } from "react";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
@@ -64,16 +64,31 @@ function AppContent() {
                 <Switch>
                   <Route path="/" component={AdminDashboard} />
                   <Route path="/admin/dashboard" component={AdminDashboard} />
-                  <Route path="/admin/agency-approval" component={AgencyApproval} />
-                  <Route path="/admin/manage-agencies" component={ManageAgencies} />
+                  <Route
+                    path="/admin/agency-approval"
+                    component={AgencyApproval}
+                  />
+                  <Route
+                    path="/admin/manage-agencies"
+                    component={ManageAgencies}
+                  />
                   <Route path="/admin/agencies/:id" component={AgencyDetails} />
-                  <Route path="/admin/whatsapp-config" component={WhatsappConfig} />
-                  <Route path="/admin/whatsapp-testing" component={WhatsAppTesting} />
+                  <Route
+                    path="/admin/whatsapp-config"
+                    component={WhatsappConfig}
+                  />
+                  <Route
+                    path="/admin/whatsapp-testing"
+                    component={WhatsAppTesting}
+                  />
                   <Route path="/admin/whatsapp-test" component={WhatsAppTest} />
                   <Route path="/admin/profile" component={AdminProfile} />
                   <Route path="/admin/accounts" component={AdminAccounts} />
                   <Route path="/admin/user-data" component={AdminUserData} />
-                  <Route path="/admin/notifications" component={AdminNotifications} />
+                  <Route
+                    path="/admin/notifications"
+                    component={AdminNotifications}
+                  />
                   <Route component={NotFound} />
                 </Switch>
               </main>
@@ -96,11 +111,23 @@ function AppContent() {
                 <Switch>
                   <Route path="/" component={AgencyDashboard} />
                   <Route path="/agency/dashboard" component={AgencyDashboard} />
-                  <Route path="/agency/bus-management" component={BusManagement} />
+                  <Route
+                    path="/agency/bus-management"
+                    component={BusManagement}
+                  />
                   <Route path="/agency/upload-data" component={UploadData} />
-                  <Route path="/agency/uploaded-data" component={UploadedData} />
-                  <Route path="/agency/whatsapp-scheduler" component={WhatsAppScheduler} />
-                  <Route path="/agency/api-dashboard" component={ApiDashboard} />
+                  <Route
+                    path="/agency/uploaded-data"
+                    component={UploadedData}
+                  />
+                  <Route
+                    path="/agency/whatsapp-scheduler"
+                    component={WhatsAppScheduler}
+                  />
+                  <Route
+                    path="/agency/api-dashboard"
+                    component={ApiDashboard}
+                  />
                   <Route path="/agency/payments" component={AgencyPayments} />
                   <Route path="/agency/profile" component={AgencyProfile} />
                   <Route path="/agency/pending" component={AgencyPending} />
@@ -125,7 +152,7 @@ function AppContent() {
       <Route path="/admin-setup" component={AdminSetup} />
       <Route path="/agency-login" component={AgencyLogin} />
       <Route path="/agency-signup" component={AgencySignup} />
-      <Route path="/agency-register" component={AgencyRegister} />  
+      <Route path="/agency-register" component={AgencyRegister} />
       <Route path="/role-selection" component={RoleSelection} />
       <Route path="/bus-search" component={BusSearch} />
       <Route path="/whatsapp-test" component={WhatsAppTest} />
@@ -139,8 +166,11 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <AppContent />
-        <Toaster />
+        {/* ⬇ sets global base path `/admin` */}
+        <Router base="/admin">
+          <AppContent />
+          <Toaster />
+        </Router>
       </TooltipProvider>
     </QueryClientProvider>
   );
