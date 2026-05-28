@@ -30,6 +30,13 @@ import { securityMonitor, createSecurityMiddleware } from "./security-monitor";
 import { whatsappService, sendBhashWhatsAppMessage, replaceApprovedTemplateVariables } from "./whatsapp-service";
 import { testWhatsAppMessage, sendWhatsAppToTraveler, testWhatsAppWithImage } from "./whatsapp-test";
 import { getSources, getDestinations, getAvailableRoutes, getCoupons } from "./saas-soap-client";
+import {
+  USE_MOCK_DATA,
+  MOCK_SOURCES,
+  getMockDestinations,
+  getMockRoutes,
+  MOCK_COUPONS,
+} from "./mock-data";
 
 // Rate limiting configurations from security config
 const authLimiter = createAuthLimiter();
@@ -5327,6 +5334,19 @@ Happy Travels!`;
   // GET /api/bus/sources - Get all source cities
   app.get("/api/bus/sources", apiLimiter, async (req: Request, res: Response) => {
     try {
+      // ------------------------------------------------------------------
+      // MOCK MODE: Return mock source cities instead of calling SOAP API
+      // ------------------------------------------------------------------
+      if (USE_MOCK_DATA) {
+        console.log('[MOCK] GET /api/bus/sources — returning mock sources');
+        return res.json({
+          success: true,
+          data: MOCK_SOURCES,
+          count: MOCK_SOURCES.length,
+          mock: true,
+        });
+      }
+
       const agencyId = req.query.agencyId ? parseInt(req.query.agencyId as string) : 144; // Default to agency 144
       
       // Get provider config
@@ -5386,6 +5406,21 @@ Happy Travels!`;
         return res.status(400).json({ 
           success: false, 
           error: 'sourceId query parameter is required' 
+        });
+      }
+
+      // ------------------------------------------------------------------
+      // MOCK MODE: Return mock destinations instead of calling SOAP API
+      // ------------------------------------------------------------------
+      if (USE_MOCK_DATA) {
+        console.log(`[MOCK] GET /api/bus/destinations?sourceId=${sourceId} — returning mock destinations`);
+        const destinations = getMockDestinations(sourceId);
+        return res.json({
+          success: true,
+          data: destinations,
+          count: destinations.length,
+          sourceId,
+          mock: true,
         });
       }
       
@@ -5458,6 +5493,23 @@ Happy Travels!`;
         return res.status(400).json({ 
           success: false, 
           error: 'Invalid date format. Use DD-MM-YYYY (e.g., 09-10-2025)' 
+        });
+      }
+
+      // ------------------------------------------------------------------
+      // MOCK MODE: Return mock routes + coupons instead of calling SOAP API
+      // ------------------------------------------------------------------
+      if (USE_MOCK_DATA) {
+        console.log(`[MOCK] GET /api/bus/search?from=${fromId}&to=${toId}&date=${travelDate} — returning mock routes`);
+        const routes = getMockRoutes(fromId, toId, travelDate);
+        return res.json({
+          success: true,
+          data: routes,
+          coupons: MOCK_COUPONS,
+          count: routes.length,
+          couponCount: MOCK_COUPONS.length,
+          searchParams: { from: fromId, to: toId, date: travelDate },
+          mock: true,
         });
       }
       
